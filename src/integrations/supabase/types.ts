@@ -16,17 +16,18 @@ export type Database = {
     Tables: {
       dashboard_cache: {
         Row: {
-          body: Json
+          body: NonNullable<Json>
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          body: Json
+          body: NonNullable<Json>
           id: string
           updated_at?: string
         }
         Update: {
-          body?: Json
+          body?: NonNullable<Json>
           id?: string
           updated_at?: string
         }
@@ -41,6 +42,7 @@ export type Database = {
           permitido: boolean
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           em?: string
           id?: never
@@ -69,6 +71,7 @@ export type Database = {
           periodo_fim: string | null
           periodo_inicio: string | null
         }
+        ComputedFields: never
         Insert: {
           ativos?: number | null
           coletado_em: string
@@ -102,6 +105,7 @@ export type Database = {
           valor: number | null
           vendedor: string | null
         }
+        ComputedFields: never
         Insert: {
           cliente?: string | null
           coletado_em: string
@@ -144,6 +148,7 @@ export type Database = {
           valor: number | null
           vendedor: string | null
         }
+        ComputedFields: never
         Insert: {
           cliente?: string | null
           coletado_em: string
@@ -185,6 +190,7 @@ export type Database = {
           ultimo_erro_em: string | null
           ultimo_sucesso: string | null
         }
+        ComputedFields: never
         Insert: {
           empresa: string
           qtd_notas?: number | null
