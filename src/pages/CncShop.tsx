@@ -23,6 +23,11 @@ const CncShop = () => {
           <ShieldX className="h-10 w-10 text-destructive mx-auto" />
           <h1 className="text-xl font-bold text-foreground">Acesso não autorizado</h1>
           <p className="text-sm text-muted-foreground">Este dashboard só pode ser acessado a partir da rede autorizada.</p>
+          {error.ip && (
+            <p className="text-xs font-mono text-muted-foreground bg-muted/60 rounded px-3 py-1.5">
+              IP detectado: {error.ip}
+            </p>
+          )}
         </div>
       </div>
     );

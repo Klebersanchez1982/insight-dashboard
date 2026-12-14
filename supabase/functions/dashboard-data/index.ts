@@ -126,7 +126,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   const ip = clientIp(req);
-  if (!ipPermitido(ip)) return json({ forbidden: true }, 200);
+  if (!ipPermitido(ip)) {
+    console.warn("IP bloqueado:", ip || "(vazio)");
+    return json({ forbidden: true, ip: ip || null }, 200);
+  }
 
   const lizy = await carregarLizy();
 

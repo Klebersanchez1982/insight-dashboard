@@ -16,7 +16,13 @@ export interface DashboardData {
   fonte?: { origem: "lizy" | "planilha"; atualizadoEm?: string | null; desatualizado?: boolean };
 }
 
-export class AccessDeniedError extends Error {}
+export class AccessDeniedError extends Error {
+  ip?: string | null;
+  constructor(message = "forbidden", ip?: string | null) {
+    super(message);
+    this.ip = ip;
+  }
+}
 
 export async function fetchDashboard(): Promise<DashboardData> {
   const { data, error } = await supabase.functions.invoke("dashboard-data");
@@ -25,6 +31,8 @@ export async function fetchDashboard(): Promise<DashboardData> {
     if (status === 403) throw new AccessDeniedError("forbidden");
     throw error;
   }
-  if (data && (data as { forbidden?: boolean }).forbidden) throw new AccessDeniedError("forbidden");
+  if (data && (data as { forbidden?: boolean }).forbidden) {
+    throw new AccessDeniedError("forbidden", (data as { ip?: string | null }).ip ?? null);
+  }
   return data as DashboardData;
 }
